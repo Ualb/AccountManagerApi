@@ -41,6 +41,59 @@ cd v1-account-manager-api/test
 dotnet test
 ```
 
+### Probar los endpoints
+
+Agregar el cliente y sus datos.
+```bash
+curl -X 'POST' \
+  'http://localhost:5129/api/Customer' \
+  -H 'accept: */*' \
+  -H 'Content-Type: application/json' \
+  -d '[
+  { "InfoTypeId": 1, "Value": "Juan 4" },
+  { "InfoTypeId": 2, "Value": "Carlos 4" },
+  { "InfoTypeId": 3, "Value": "Pérez 4" },
+  { "InfoTypeId": 4, "Value": "Gómez 4" },
+  { "InfoTypeId": 5, "Value": "1990-05-12" },
+  { "InfoTypeId": 6, "Value": "M" },
+  { "InfoTypeId": 7, "Value": "50000" }
+]
+'
+```
+InfoType es una clase que valida dinámicamente una caracteristica del Cliente, en este caso los ingresos del cliente.
+Ver catálogos.
+
+Agregar la cuenta relacionada al cliente.
+```bash
+curl -X 'POST' \
+  'http://localhost:5129/api/Account' \
+  -H 'accept: */*' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "customerId": 3,
+  "baseAmount": 200,
+  "currencyId": 1
+}'
+```
+
+Consultar transacciones de la cuenta.
+```bash
+curl -X 'GET' \
+  'http://localhost:5129/api/Transaction/{YOUR_ACCOUNT_NUMBER}' \
+  -H 'accept: */*'
+```
+
+Generar una transacción.
+```bash
+{
+  "fromAccountNumber": "{FROM_ACCOUNT_NUMBER}",
+  "toAccountNumber": "{TO_ACCOUNT_NUMBER",
+  "amount": 0,
+  "typeId": 0
+}
+```
+Para typId ver catálogos.
+
 ## Arquitectura
 
 - **Infrastructure**: Acceso a datos con Entity Framework Core (SQLite por defecto)
@@ -67,6 +120,11 @@ Account Manager API
   - DataTransferO
 - test
     - TestBase.cs
+
+
+Database
+
+![Diagrama del proyecto](TestSQLite.png)
 
 
 
