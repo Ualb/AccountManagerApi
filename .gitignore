@@ -1,0 +1,40 @@
+# .NET Core
+**/bin/
+**/obj/
+**/out/
+project.lock.json
+project.fragment.lock.json
+*.user
+*.userosscache
+*.suo
+*.userprefs
+*.dbmdl
+*.bak
+*.Backup
+*.swp
+
+# Rider/IntelliJ IDE
+.idea/
+
+# Windows
+Thumbs.db
+ehthumbs.db
+
+# OS generated files
+.DS_Store
+Desktop.ini
+
+# JetBrains Rider specific files
+.idea/.idea/
+.idea/.idea-workspace/
+.idea/.idea/.idea.iml
+
+
+# VS Code
+.vscode/
+
+# Coverage directory used by Visual Studio and JetBrains Rider
+.vscoverage/
+
+# ASP.NET Core development certificate
+wwwroot/cert.pfx
